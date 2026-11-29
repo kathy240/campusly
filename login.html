@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campusly – Log in</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+main{display:grid;place-items:center;min-height:100vh}
+.box{width:min(440px,92vw)}
+.box .logo{margin-bottom:6px}
+.box h1{font-size:28px;margin:26px 0 6px}
+.box label{display:block;margin:18px 0 6px;font-weight:500}
+.box input{width:100%;font:inherit;font-size:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.box .go{border:0;cursor:pointer;margin-top:26px}
+.err{color:#c0392b;margin-top:14px;min-height:22px}
+.swap{display:block;margin-top:18px;color:var(--brand);text-align:center;text-decoration:none}
+.hint{color:var(--mute);font-size:15px;margin-top:20px;text-align:center}
+</style></head>
+<body>
+<main>
+  <div class="card box">
+    <div class="logo"><i>▯</i><span>campusly<b>.</b></span></div>
+    <h1 id="title">Hello, Trailblazer! Welcome to Campusly:)</h1>
+    <p class="sub" id="sub" style="margin:0">Log in to see your schedule and rooms.</p>
+    <div id="nameRow" hidden><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="err" id="err"></div>
+    <button class="go" id="submit">Log in</button>
+    <a href="#" class="swap" id="swap">New here? Create an account</a>
+    <p class="hint" id="hint">Demo account: student@campusly.com / campusly123</p>
+  </div>
+</main>
+<script src="auth.js"></script>
+<script>
+let signup=false;
+const $=id=>document.getElementById(id);
+function mode(){
+  $('nameRow').hidden=!signup;
+  $('title').textContent=signup?'Create your account':'Hello, Trailblazer!';
+  $('submit').textContent=signup?'Create account':'Log in';
+  $('swap').textContent=signup?'Already have an account? Log in':'New here? Create an account';
+  $('hint').hidden=signup;$('err').textContent='';
+}
+$('swap').onclick=e=>{e.preventDefault();signup=!signup;mode()};
+function go(){
+  const msg=signup?signUp($('name').value,$('email').value,$('pw').value):logIn($('email').value,$('pw').value);
+  if(msg)$('err').textContent=msg;
+}
+$('submit').onclick=go;
+document.querySelectorAll('.box input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')go()});
+if(session())location.replace('index.html');
+</script>
+</body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campusly – Class Schedule Room Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="logo">&#128214;</span><div><h1>campusly<i>.</i></h1></div></div>
+  <p class="tag">YOUR CAMPUS, CONNECTED</p>
+  <nav>
+    <button class="nav-item active" data-page="overview">Overview</button>
+    <button class="nav-item" data-page="schedule">My Schedule</button>
+    <button class="nav-item" data-page="rooms">Find a Room</button>
+    <button class="nav-item" data-page="map">Campus Map</button>
+  </nav>
+  <div class="help">
+    <div class="help-icon">?</div>
+    <h4>A little help?</h4>
+    <p>Find your way around campus with confidence.</p>
+    <a href="#">Visit help center &rarr;</a>
+  </div>
+  <div class="user"><span class="avatar">KO</span><div><strong>Kathleen Obial</strong><small>BSIT · 2nd year</small></div></div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div class="crumbs">Workspace &rsaquo; <b id="crumb">Overview</b></div>
+    <div class="top-right"><span class="chip">1st Semester &nbsp; 2026–2027</span><span class="avatar">KO</span></div>
+  </header>
+
+  <div class="content">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">USTP · BALUBAL CAMPUS</p>
+        <h2 id="title">A good day starts with a plan.</h2>
+        <p class="sub" id="subtitle">Hey Kathleen, here's what your week looks like. Let's make it a great one.</p>
+      </div>
+      <div class="chip date" id="today"></div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="page active" id="overview">
+      <div class="stats">
+        <div class="card"><span>Classes today</span><b id="statToday">02</b><small>A little learning, a lot of possibility</small></div>
+        <div class="card"><span>Courses this semester</span><b>05</b><small>One step closer to your goals</small></div>
+        <div class="card"><span>Rooms to explore</span><b id="statRooms">04</b><small>Find your next learning space</small></div>
+      </div>
+      <div class="split">
+        <div class="card"><div class="card-head"><div><h3>My weekly schedule</h3><small>September 7 – 11, 2026</small></div><button class="btn-outline js-add">+ Add class</button></div><div class="calendar" data-calendar></div></div>
+        <div class="side">
+          <div class="card up-next" id="upNext"></div>
+          <div class="card"><div class="card-head"><h3>Today's classes</h3><small id="todayCount"></small></div><ul class="today-list" id="todayList"></ul><a class="link center" data-go="schedule">View full schedule &rarr;</a></div>
+          <div class="card dashed"><b>New to campus?</b><p>Find buildings and learning spaces on the <a class="link" data-go="map">campus map</a>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="page" id="schedule">
+      <div class="card"><div class="card-head"><div><h3>My weekly schedule</h3><small>September 7 – 11, 2026</small></div><button class="btn-outline js-add">+ Add class</button></div><div class="calendar" data-calendar></div></div>
+    </section>
+
+    <!-- ROOMS -->
+    <section class="page" id="rooms">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search by room, building, or room number…">
+        <select id="type"><option value="all">All rooms</option><option>Computer lab</option><option>AVR</option></select>
+      </div>
+      <div class="room-grid" id="roomGrid"></div>
+    </section>
+
+    <!-- MAP -->
+    <section class="page" id="map">
+      <div class="card">
+        <div class="card-head"><div><h3>Balubal campus · schematic map</h3><small>An illustrative guide, not an official campus map.</small></div><span>&uarr; North</span></div>
+        <div class="map">
+          <div class="road v"></div><div class="road h"></div>
+          <button class="bldg b1" data-building="IT Building"><b>IT Building 1</b><small>View rooms &rarr;</small></button>
+          <button class="bldg b2" data-building="IT Building"><b>IT Building 2</b><small>View rooms &rarr;</small></button>
+          <div class="bldg b3"><b>IT Building</b><small>IT Building 3</small></div>
+          <div class="bldg b4"><b>IT Building</b><small>IT Building 4</small></div>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>Less searching. More learning.</span><span>Campusly · Student prototype · Local demo data</span></footer>
+  </div>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="dlgBody"></form></dialog>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campusly – Find a Room</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script></head>
+<body>
+<aside>
+  <div class="logo"><i>▯</i><span>campusly<b>.</b></span></div>
+  <div class="tag">YOUR CAMPUS, CONNECTED</div>
+  <nav id="nav">
+    <a href="index.html">▦ Overview</a>
+    <a href="schedule.html">▤ My Schedule</a>
+    <a href="rooms.html" class="on">◎ Find a Room</a>
+    <a href="map.html">▱ Campus Map</a>
+  </nav>
+  <div class="help"><div class="ico" style="background:#fff;margin:0">?</div><h4>A little help?</h4><p>Find your way around campus with confidence.</p><a href="#">Visit help center →</a></div>
+  <div class="user"><div class="av" id="av">JD</div><div><b id="uname">Jamie Dela Cruz</b><br><small>BSIT · 3rd year</small></div><button class="btn" id="logout" style="margin-left:auto;padding:8px 14px;font-size:15px">Log out</button></div>
+</aside>
+<main>
+<section class="view" id="rooms">
+  <h1>Find a Room</h1><p class="sub">Less time looking. More time learning.</p>
+  <div class="bar"><input id="q" placeholder="Search by room, building, or room number…">
+    <select id="f"><option value="">All rooms</option><option>Computer lab</option><option>AVR</option></select></div>
+  <div class="rooms" id="roomList"></div>
+</section>
+<div class="foot"><span>Less searching. More learning.</span><span>Campusly · Student prototype · Local demo data</span></div>
+</main>
+<script src="app.js"></script>
+</body></html>

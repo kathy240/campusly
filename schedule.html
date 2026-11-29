@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campusly – My Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script></head>
+<body>
+<aside>
+  <div class="logo"><i>▯</i><span>campusly<b>.</b></span></div>
+  <div class="tag">YOUR CAMPUS, CONNECTED</div>
+  <nav id="nav">
+    <a href="index.html">▦ Overview</a>
+    <a href="schedule.html" class="on">▤ My Schedule</a>
+    <a href="rooms.html">◎ Find a Room</a>
+    <a href="map.html">▱ Campus Map</a>
+  </nav>
+  <div class="help"><div class="ico" style="background:#fff;margin:0">?</div><h4>A little help?</h4><p>Find your way around campus with confidence.</p><a href="#">Visit help center →</a></div>
+  <div class="user"><div class="av" id="av">JD</div><div><b id="uname">Jamie Dela Cruz</b><br><small>BSIT · 3rd year</small></div><button class="btn" id="logout" style="margin-left:auto;padding:8px 14px;font-size:15px">Log out</button></div>
+</aside>
+<main>
+<section class="view" id="schedule">
+  <h1>My Schedule</h1><p class="sub">Your week at a glance, room by room.</p>
+  <div class="card"><div id="cal2"></div><div class="legend" id="legend2"></div></div>
+</section>
+<div class="foot"><span>Less searching. More learning.</span><span>Campusly · Student prototype · Local demo data</span></div>
+</main>
+<script src="app.js"></script>
+</body></html>
